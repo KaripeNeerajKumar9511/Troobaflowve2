@@ -7,6 +7,7 @@ export type NavCurrent =
   | "blog"
   | "blogs"
   | "about"
+  | "founder"
   | "solutions"
   | "ai-capabilities"
   | null;
@@ -91,7 +92,68 @@ function NavLink({
   const active =
     !!current &&
     (item.current === current ||
-      (current === "blog" && (item.href === "/blog" || item.current === "blogs")));
+      (current === "blog" && (item.href === "/blog" || item.current === "blogs")) ||
+      item.children?.some((child) => child.current === current));
+
+  if (item.children?.length) {
+    if (mobile) {
+      return (
+        <div className="nav__group">
+          <span className="nav__group-label">{item.label}</span>
+          {item.children.map((child) => (
+            <Link
+              key={child.href}
+              href={child.href}
+              {...(child.current === current
+                ? { "aria-current": "page" as const }
+                : {})}
+            >
+              {child.label}
+            </Link>
+          ))}
+        </div>
+      );
+    }
+    return (
+      <div className={`nav__drop${active ? " is-current" : ""}`}>
+        <Link
+          className="nav__drop-label"
+          href={item.href}
+          aria-haspopup="true"
+          aria-expanded="false"
+          {...(item.current === current ? { "aria-current": "page" as const } : {})}
+        >
+          {item.label}
+          <span className="nav__caret" aria-hidden="true">
+            <svg width="10" height="6" viewBox="0 0 10 6">
+              <path
+                d="M1 1l4 4 4-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </Link>
+        <div className="nav__menu">
+          {item.children.map((child) => (
+            <Link
+              key={child.href}
+              href={child.href}
+              {...(child.current === current
+                ? { "aria-current": "page" as const }
+                : {})}
+            >
+              {child.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <Link
       href={item.href}

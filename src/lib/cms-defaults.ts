@@ -7,7 +7,15 @@ export const DEFAULT_NAV = [
     mobileLabel: "Proof",
   },
   { label: "Blogs", href: "/blog", current: "blog" },
-  { label: "About", href: "/about", current: "about" },
+  {
+    label: "About",
+    href: "/about",
+    current: "about",
+    children: [
+      { label: "About the founder", href: "/about/founder", current: "founder" },
+      { label: "About Trooba", href: "/about", current: "about" },
+    ],
+  },
   { label: "Solutions", href: "/solutions", current: "solutions" },
   {
     label: "AI Capabilities",
@@ -37,7 +45,8 @@ export const DEFAULT_FOOTER = {
     {
       heading: "Company",
       links: [
-        { label: "About", href: "/about" },
+        { label: "About Trooba", href: "/about" },
+        { label: "About the founder", href: "/about/founder" },
         { label: "Contact", href: "/contact" },
         {
           label: "LinkedIn",

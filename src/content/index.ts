@@ -2,6 +2,7 @@ export * as home from "./home";
 export * as howItWorks from "./howItWorks";
 export * as proof from "./proof";
 export * as about from "./about";
+export * as founder from "./founder";
 export * as solutions from "./solutions";
 export * as aiCapabilities from "./aiCapabilities";
 export * as flowAnalysis from "./flowAnalysis";

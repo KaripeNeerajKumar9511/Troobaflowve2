@@ -56,6 +56,36 @@ export function SiteBehaviors() {
           document.removeEventListener("keydown", onKey);
         });
       }
+
+      const drops = Array.from(nav.querySelectorAll<HTMLElement>(".nav__drop"));
+      const closeDrops = () => {
+        drops.forEach((drop) => {
+          drop.classList.remove("is-open");
+          drop.querySelector(".nav__drop-label")?.setAttribute("aria-expanded", "false");
+        });
+      };
+      const onDropClick = (event: Event) => {
+        const label = (event.target as HTMLElement).closest(".nav__drop-label");
+        if (!label) return;
+        const coarse = window.matchMedia("(hover: none)").matches;
+        if (!coarse) return;
+        const drop = label.closest<HTMLElement>(".nav__drop");
+        if (!drop || drop.classList.contains("is-open")) return;
+        event.preventDefault();
+        closeDrops();
+        drop.classList.add("is-open");
+        label.setAttribute("aria-expanded", "true");
+      };
+      const onDocClick = (event: Event) => {
+        if ((event.target as HTMLElement).closest(".nav__drop")) return;
+        closeDrops();
+      };
+      nav.addEventListener("click", onDropClick);
+      document.addEventListener("click", onDocClick);
+      cleanups.push(() => {
+        nav.removeEventListener("click", onDropClick);
+        document.removeEventListener("click", onDocClick);
+      });
     }
 
     /* -- 1b. One primary action in view ------------------------------------- */

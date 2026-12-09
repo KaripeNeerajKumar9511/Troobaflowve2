@@ -1,6 +1,7 @@
 import {
   about,
   aiCapabilities,
+  founder,
   home,
   howItWorks,
   privacy,
@@ -23,12 +24,27 @@ const API = (
 
 const BLOG_NAV: NavItem = { label: "Blogs", href: "/blog", current: "blog" };
 const BLOG_FOOTER_LINK = { label: "Blogs", href: "/blog" };
+const ABOUT_CHILDREN: NavChild[] = [
+  { label: "About the founder", href: "/about/founder", current: "founder" },
+  { label: "About Trooba", href: "/about", current: "about" },
+];
+const FOUNDER_FOOTER_LINK = {
+  label: "About the founder",
+  href: "/about/founder",
+};
+
+export type NavChild = {
+  label: string;
+  href: string;
+  current?: string;
+};
 
 export type NavItem = {
   label: string;
   href: string;
   current?: string;
   mobileLabel?: string;
+  children?: NavChild[];
 };
 
 export type SiteBundle = {
@@ -120,6 +136,11 @@ const FALLBACK_PAGES: Record<string, CmsPage> = {
   },
   proof: { seo: { ...proof.meta }, fields: {}, main_html: proof.mainHtml },
   about: { seo: { ...about.meta }, fields: {}, main_html: about.mainHtml },
+  founder: {
+    seo: { ...founder.meta },
+    fields: {},
+    main_html: founder.mainHtml,
+  },
   solutions: {
     seo: { ...solutions.meta },
     fields: {},
@@ -153,6 +174,14 @@ async function cmsFetch<T>(path: string): Promise<T | null> {
   }
 }
 
+function withAboutNav(nav: NavItem[]): NavItem[] {
+  return nav.map((item) => {
+    const isAbout = item.href === "/about" || item.current === "about";
+    if (!isAbout) return item;
+    return { ...item, children: ABOUT_CHILDREN };
+  });
+}
+
 function withBlogNav(nav: NavItem[]): NavItem[] {
   const items = nav.map((item) =>
     item.href === "/blog" ? { ...BLOG_NAV, ...item, label: item.label || "Blogs" } : item,
@@ -163,6 +192,31 @@ function withBlogNav(nav: NavItem[]): NavItem[] {
     return [...items.slice(0, proofIdx + 1), { ...BLOG_NAV }, ...items.slice(proofIdx + 1)];
   }
   return [...items, { ...BLOG_NAV }];
+}
+
+function withFounderFooter(footer: SiteBundle["footer"]): SiteBundle["footer"] {
+  const columns = (footer.columns || []).map((col) => {
+    if (col.heading !== "Company") return col;
+    const links = (col.links || []).map((link) =>
+      link.href === "/about" && link.label === "About"
+        ? { ...link, label: "About Trooba" }
+        : link,
+    );
+    if (links.some((link) => link.href === "/about/founder")) {
+      return { ...col, links };
+    }
+    const aboutIdx = links.findIndex((link) => link.href === "/about");
+    const next =
+      aboutIdx >= 0
+        ? [
+            ...links.slice(0, aboutIdx + 1),
+            { ...FOUNDER_FOOTER_LINK },
+            ...links.slice(aboutIdx + 1),
+          ]
+        : [{ ...FOUNDER_FOOTER_LINK }, ...links];
+    return { ...col, links: next };
+  });
+  return { ...footer, columns };
 }
 
 function withBlogFooter(footer: SiteBundle["footer"]): SiteBundle["footer"] {
@@ -189,8 +243,8 @@ export async function getSite(): Promise<SiteBundle> {
   return {
     ...FALLBACK_SITE,
     ...data,
-    nav: withBlogNav(data.nav?.length ? data.nav : FALLBACK_SITE.nav),
-    footer: withBlogFooter({ ...FALLBACK_SITE.footer, ...data.footer }),
+    nav: withAboutNav(withBlogNav(data.nav?.length ? data.nav : FALLBACK_SITE.nav)),
+    footer: withFounderFooter(withBlogFooter({ ...FALLBACK_SITE.footer, ...data.footer })),
     typography: { ...FALLBACK_SITE.typography, ...data.typography },
     logo_url: data.logo_url || FALLBACK_SITE.logo_url,
     blogs: data.blogs?.length ? data.blogs : FALLBACK_BLOGS.map((row) => toCmsBlog(row)),

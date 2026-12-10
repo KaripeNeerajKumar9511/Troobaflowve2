@@ -251,6 +251,18 @@ export async function getSite(): Promise<SiteBundle> {
   };
 }
 
+const HERO_DEMO_LINK =
+  '<a class="link" href="https://calendly.com/raghu-trooba/30min" target="_blank" rel="noopener">Ready for Demo? <span class="arw" aria-hidden="true">&rarr;</span></a>';
+
+/** The CMS copy of the home page can still contain the old hero link. */
+export function withHeroDemoLink(html: string): string {
+  if (!html.includes("See how it works")) return html;
+  return html.replace(
+    /<a class="link" href="[^"]*">See how it works(?:\s*(?:→|&rarr;))?\s*(?:<span class="arw"[^>]*>[\s\S]*?<\/span>\s*)?<\/a>/,
+    HERO_DEMO_LINK,
+  );
+}
+
 export async function getPage(slug: string): Promise<CmsPage> {
   const fallback = FALLBACK_PAGES[slug] || {
     seo: {},
@@ -259,12 +271,13 @@ export async function getPage(slug: string): Promise<CmsPage> {
   };
   const data = await cmsFetch<CmsPage>(`/api/public/pages/${slug}/`);
   if (!data) return fallback;
+  const main = data.main_html || fallback.main_html;
   return {
     ...fallback,
     ...data,
     seo: { ...fallback.seo, ...(data.seo || {}) },
     fields: { ...(fallback.fields || {}), ...(data.fields || {}) },
-    main_html: data.main_html || fallback.main_html,
+    main_html: slug === "home" ? withHeroDemoLink(main) : main,
   };
 }
 

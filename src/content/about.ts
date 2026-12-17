@@ -157,88 +157,88 @@ export const mainHtml = `<section class="hero about-hero">
       <li class="reveal">
         <figure class="about-team__photo">
           <div class="about-team__frame">
-            <img src="/assets/Team_images/RaghuG.png" alt="Raghu Gidda, founder of Trooba" width="400" height="400">
+            <img src="/assets/Team_images/RaghuG.png" alt="Raghu Gidda, Founder and CEO of Trooba" width="400" height="400">
           </div>
           <figcaption>
             <span class="about-team__name">Raghu Gidda</span>
-            <span class="about-team__role">(Founder)</span>
+            <span class="about-team__role">Founder &amp; CEO</span>
           </figcaption>
         </figure>
       </li>
       <li class="reveal">
         <figure class="about-team__photo">
           <div class="about-team__frame">
-            <img src="/assets/Team_images/Vish.png" alt="Vishwanath Srirangam, Chief Technical Architect of Trooba" width="400" height="400">
+            <img src="/assets/Team_images/Vish.png" alt="Vishwanath Srirangam, Co-Founder and Chief Technology Officer of Trooba" width="400" height="400">
           </div>
           <figcaption>
             <span class="about-team__name">Vishwanath Srirangam</span>
-            <span class="about-team__role">(Chief Technical Architect)</span>
+            <span class="about-team__role">Co-Founder and Chief Technology Officer</span>
           </figcaption>
         </figure>
       </li>
       <li class="reveal">
         <figure class="about-team__photo">
           <div class="about-team__frame">
-            <img src="/assets/Team_images/shakthi.png" alt="Shakti Sharma, Business Development Manager of Trooba" width="400" height="400">
+            <img src="/assets/Team_images/Shakthi.png" alt="Shakti Sharma, GTM and Partnerships at Trooba" width="400" height="400">
           </div>
           <figcaption>
             <span class="about-team__name">Shakti Sharma</span>
-            <span class="about-team__role">(Business Development Manager)</span>
+            <span class="about-team__role">GTM &amp; Partnerships</span>
           </figcaption>
         </figure>
       </li>
       <li class="reveal">
         <figure class="about-team__photo">
           <div class="about-team__frame">
-            <img src="/assets/Team_images/raviteja.jpeg" alt="Raviteja Vasa, Marketing Manager of Trooba" width="400" height="400">
+            <img src="/assets/Team_images/raviteja.png" alt="Raviteja Vasa, Growth and Marketing at Trooba" width="1086" height="1448">
           </div>
           <figcaption>
             <span class="about-team__name">Raviteja Vasa</span>
-            <span class="about-team__role">(Marketing Manager)</span>
+            <span class="about-team__role">Growth &amp; Marketing</span>
           </figcaption>
         </figure>
       </li>
       <li class="reveal">
         <figure class="about-team__photo">
           <div class="about-team__frame">
-            <img src="/assets/Team_images/Neeraj.png" alt="Karipe Neeraj Kumar, Lead Technology Engineer of Trooba" width="400" height="400">
+            <img src="/assets/Team_images/Neeraj.png" alt="Karipe Neeraj Kumar, Full-Stack Engineer at Trooba" width="400" height="400">
           </div>
           <figcaption>
             <span class="about-team__name">Karipe Neeraj Kumar</span>
-            <span class="about-team__role">(Lead Technology Engineer)</span>
+            <span class="about-team__role">Full-Stack Engineer</span>
           </figcaption>
         </figure>
       </li>
       <li class="reveal">
         <figure class="about-team__photo">
           <div class="about-team__frame">
-            <img src="/assets/Team_images/Varun.png" alt="Sai Varun Somi Setty, Lead Technology Engineer of Trooba" width="400" height="400">
+            <img src="/assets/Team_images/Varun.png" alt="Sai Varun Somi Setty, Product Engineer at Trooba" width="400" height="400">
           </div>
           <figcaption>
             <span class="about-team__name">Sai Varun Somi Setty</span>
-            <span class="about-team__role">(Lead Technology Engineer)</span>
+            <span class="about-team__role">Product Engineer</span>
           </figcaption>
         </figure>
       </li>
       <li class="reveal">
         <figure class="about-team__photo">
           <div class="about-team__frame">
-            <img src="/assets/Team_images/akanksha.jpeg" alt="Guntuku Akanksha, People Operational Manager of Trooba" width="400" height="400">
+            <img src="/assets/Team_images/Akanksha.png" alt="Guntuku Akanksha, People and Culture at Trooba" width="1086" height="1448">
           </div>
           <figcaption>
             <span class="about-team__name">Guntuku Akanksha</span>
-            <span class="about-team__role">(People Operational Manager)</span>
+            <span class="about-team__role">People &amp; Culture</span>
           </figcaption>
         </figure>
       </li>
       <li class="reveal">
         <figure class="about-team__photo">
           <div class="about-team__frame">
-            <img src="/assets/Team_images/suraj.png" alt="Suraj D Kammar, IE Specialist of Trooba" width="400" height="400">
+            <img src="/assets/Team_images/Suraj.png" alt="Suraj D Kammar, Manufacturing Intelligence Engineer at Trooba" width="1086" height="1448">
           </div>
           <figcaption>
-            <span class="about-team__name">SURAJ D KAMMAR</span>
-            <span class="about-team__role">(Industrial Engineering Specialist)</span>
+            <span class="about-team__name">Suraj D Kammar</span>
+            <span class="about-team__role">Manufacturing Intelligence Engineer</span>
           </figcaption>
         </figure>
       </li>

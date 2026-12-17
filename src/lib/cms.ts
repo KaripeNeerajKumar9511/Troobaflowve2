@@ -263,6 +263,38 @@ export function withHeroDemoLink(html: string): string {
   );
 }
 
+const TEAM_ROLES: Record<string, string> = {
+  "Raghu Gidda": "Founder &amp; CEO",
+  "Vishwanath Srirangam": "Co-Founder and Chief Technology Officer",
+  "Shakti Sharma": "GTM &amp; Partnerships",
+  "Raviteja Vasa": "Growth &amp; Marketing",
+  "Karipe Neeraj Kumar": "Full-Stack Engineer",
+  "Sai Varun Somi Setty": "Product Engineer",
+  "Guntuku Akanksha": "People &amp; Culture",
+  "Suraj D Kammar": "Manufacturing Intelligence Engineer",
+};
+
+/** The CMS about page can still store the previous team titles. */
+export function withTeamRoles(html: string): string {
+  let next = html
+    .replaceAll("/assets/Team_images/shakthi.png", "/assets/Team_images/Shakthi.png")
+    .replaceAll("/assets/Team_images/raviteja.jpeg", "/assets/Team_images/raviteja.png")
+    .replaceAll("/assets/Team_images/Akanksha.jpeg", "/assets/Team_images/Akanksha.png")
+    .replaceAll("/assets/Team_images/akanksha.jpeg", "/assets/Team_images/Akanksha.png")
+    .replaceAll("/assets/Team_images/suraj.png", "/assets/Team_images/Suraj.png")
+    .replace(
+      /(<span class="about-team__name">)SURAJ D KAMMAR(<\/span>)/g,
+      "$1Suraj D Kammar$2",
+    );
+  for (const [name, role] of Object.entries(TEAM_ROLES)) {
+    const pattern = new RegExp(
+      `(<span class="about-team__name">${name}</span>\\s*<span class="about-team__role">)[\\s\\S]*?(</span>)`,
+    );
+    next = next.replace(pattern, `$1${role}$2`);
+  }
+  return next;
+}
+
 export async function getPage(slug: string): Promise<CmsPage> {
   const fallback = FALLBACK_PAGES[slug] || {
     seo: {},
@@ -271,13 +303,15 @@ export async function getPage(slug: string): Promise<CmsPage> {
   };
   const data = await cmsFetch<CmsPage>(`/api/public/pages/${slug}/`);
   if (!data) return fallback;
-  const main = data.main_html || fallback.main_html;
+  let main = data.main_html || fallback.main_html;
+  if (slug === "home") main = withHeroDemoLink(main);
+  if (slug === "about") main = withTeamRoles(main);
   return {
     ...fallback,
     ...data,
     seo: { ...fallback.seo, ...(data.seo || {}) },
     fields: { ...(fallback.fields || {}), ...(data.fields || {}) },
-    main_html: slug === "home" ? withHeroDemoLink(main) : main,
+    main_html: main,
   };
 }
 
